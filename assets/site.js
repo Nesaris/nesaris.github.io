@@ -1017,7 +1017,7 @@ var Pompon=(function(){
 })();
 
 /* ---------- the kit: what the living parts of the pages share ---------- */
-var NS=W.NS={S:S,$:$,$$:$$,Pompon:Pompon,clamp:clamp,lerp:lerp,demos:W.NSD||{},ticks:[],drops:[]};
+var NS=W.NS={S:S,$:$,$$:$$,Pompon:Pompon,POM:POM,clamp:clamp,lerp:lerp,demos:W.NSD||{},ticks:[],drops:[]};
 Pompon.hooks.drop=function(x,y){for(var i=0;i<NS.drops.length;i++)if(NS.drops[i](x,y))return true;return false;};
 NS.after=function(ms,f){return setTimeout(f,S.calm?Math.min(ms,30):ms);};
 NS.css=function(n,e){return getComputedStyle(e||H).getPropertyValue(n).trim();};
@@ -1190,6 +1190,29 @@ $$('[data-demo]').forEach(function(box){
 /* the list of needs: he comes to the line under the pointer */
 $$('.need a').forEach(function(a){a.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch'){Pompon.come(a);NS.rest();}});});
 $$('.card .pict').forEach(function(p){p.closest('.card').addEventListener('pointerenter',function(e){if(e.pointerType!=='touch'){Pompon.come(p);NS.rest();}});});
+/* the Hub, installed before your eyes */
+(function(){
+  var b=$('.inst');if(!b)return;
+  var t=$('.scrn',b),pic=$('.pict',b),run=$('.runit'),busy=0,L=['Docker is missing, installing it','Creating the master keys','Building the Hub','Starting on 127.0.0.1:8100','Setup token: 7f3c-91ab-e02d'];
+  function line(h,c){var p=NS.make('p',c||'',h);t.appendChild(p);t.scrollTop=1e4;return p;}
+  function rest(){t.innerHTML='';line('<i>$</i> <u></u>','cur');b.classList.remove('up');}
+  function type(s,p,f){if(S.calm){p.textContent=s;return f();}var i=0,me=busy;(function k(){if(me!==busy)return;p.textContent=s.slice(0,i+=2);if(i<s.length)setTimeout(k,16);else setTimeout(f,260);})();}
+  function play(){
+    var me=++busy;t.innerHTML='';b.classList.remove('up');run.disabled=true;Pompon.come(b,true);
+    var p=line('<i>$</i> <u></u>','cur');
+    type($('.first .cmd code').textContent,$('u',p),function(){
+      p.className='';var i=0;
+      (function next(){
+        if(me!==busy)return;
+        if(i<L.length){var q=line(L[i],'st1');if(!S.calm)Pompon.feel('idle',.3);i++;setTimeout(function(){q.classList.add('ok');next();},S.calm?20:620);return;}
+        setTimeout(function(){if(me!==busy)return;b.classList.add('up');run.disabled=false;run.textContent='Play it again';setTimeout(function(){Pompon.come(pic,true);Pompon.feel('laugh',2);Pompon.refresh();},S.calm?30:560);},S.calm?20:500);
+      })();
+    });
+  }
+  rest();run.addEventListener('click',play);
+  /* it starts by itself the first time it is seen */
+  if('IntersectionObserver' in W){var o=new IntersectionObserver(function(x){if(x[x.length-1].isIntersecting){o.disconnect();if(!busy)setTimeout(function(){if(!busy)play();},S.calm?0:500);}},{threshold:.7});o.observe(b);}
+})();
 /* ---------- the page: theme, pause, copy, pictures up close ---------- */
 function tr(k){return {'pause':'Pause the animations','play':'Play the animations'}[k]||'';}
 function keep(k,v){try{localStorage.setItem(k,v);}catch(e){}}

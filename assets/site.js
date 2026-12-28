@@ -331,7 +331,7 @@ var Pompon=(function(){
   /* let go slower than PUT pixels a second, he is put down and stays there; faster, he is thrown */
   var PUT=900;
   var B=72,U=36,DOWN=43,UP=61,HW=52,geo=null,sizedFor='';
-  var p={x:0,y:0},v={x:0,y:0},off=0,sink=0,hop={y:0,v:0,loud:false},grow=1;
+  var p={x:0,y:0},v={x:0,y:0},off=0,sink=0,hop={y:0,v:0,loud:false},grow=1,touch=false;
   var mode='off',anchor=null,J=null,press=null,grab=null,swallow=false,calm=false,dark=false,shade=1;
   var psx=null,psy=0,sv={x:0,y:0},walk=0,bornT=0,thrown=false,shake=0,sd=0,greet=false;
   var ptr={x:-1e4,y:-1e4,seen:false,nearT:0},tap=null;
@@ -665,7 +665,7 @@ var Pompon=(function(){
     Body.crouch(0);Body.squash(squash);
     mode='sit';J=null;thrown=false;el.classList.remove('top');dirT=now+.45;glanceAt=now+3+Math.random()*4;
     if(greet){greet=false;Body.set('joy',1.8);}
-    if(hooks.land)hooks.land(a,st.x,st.y+DOWN,squash);
+    touch=false;if(hooks.land&&squash)hooks.land(a,st.x,st.y+DOWN,squash);
     if(pending){var e=pending;pending=null;hint(e);}
   }
   /* the page points at a place (the word on show, the step being read, the service picked) */
@@ -706,7 +706,7 @@ var Pompon=(function(){
     /* small hops on the spot, at his own scale (and the small drop onto the place he is put down on) */
     if(hop.y>0||hop.v>0){
       hop.v-=15*dt;hop.y+=hop.v*dt;
-      if(hop.y<=0){var h=-hop.v;hop.y=0;hop.v=0;Body.squash(Math.min(h*.75,4.4));if(hop.loud)Body.thud(h);el.classList.remove('top');}
+      if(hop.y<=0){var h=-hop.v;hop.y=0;hop.v=0;Body.squash(Math.min(h*.75,4.4));if(hop.loud)Body.thud(h);el.classList.remove('top');if(touch){touch=false;if(hooks.land)hooks.land(anchor,st.x+off,st.y+DOWN,clamp(h*.75,1.1,4.4));}}
     }
     p.x=st.x+off;p.y=st.y-hop.y*U+sink;v.x=sv.x;v.y=sv.y-hop.v*REFV;
     if(now>dirT){
@@ -792,8 +792,8 @@ var Pompon=(function(){
     /* he settles: the last steps on foot, a small drop when he was let go above the place, a step up when below */
     var dy=p.y-y0;
     off=clamp(x0-p.x,-U*3,U*3);
-    if(dy>1){hop.y=dy/U;hop.loud=dy>U*.4;hold=now+(a.kind==='floor'?3.5:1.5)+Math.sqrt(2*hop.y/15);if(y0-UP<NAVH+2)el.classList.add('top');}
-    else{sink=dy<-1?-dy:0;Body.squash(1.1);}
+    if(dy>1){touch=true;hop.y=dy/U;hop.loud=dy>U*.4;hold=now+(a.kind==='floor'?3.5:1.5)+Math.sqrt(2*hop.y/15);if(y0-UP<NAVH+2)el.classList.add('top');}
+    else{sink=dy<-1?-dy:0;Body.squash(1.1);if(hooks.land)hooks.land(anchor,p.x+off,p.y+DOWN,1.1);}
   }
   function release(){
     el.classList.remove('drag');

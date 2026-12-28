@@ -294,7 +294,6 @@ button.dev:hover,.dev.on{border-color:var(--ac)}
 .hud{position:absolute;left:18px;top:14px;display:flex;gap:22px;pointer-events:none}
 .hud em{display:block;font-style:normal;font-weight:700;font-size:30px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.hud span{font-size:13px;color:var(--soft)}
 .hud .low em{color:#D9342B}.hud .good em{color:#12804A}[data-theme="dark"] .hud .good em{color:#7FD6A8}[data-theme="dark"] .hud .low em{color:#FF8A80}
-[data-demo="vigie"] .toy{cursor:crosshair;touch-action:manipulation}
 .homey{pointer-events:none}
 .brow{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:min(92%,400px);border-radius:16px;background:var(--surface);border:1px solid var(--hair);box-shadow:0 20px 40px -26px rgba(17,17,19,.5)}
 .ad{display:flex;align-items:center;height:46px;padding:0 5px 0 13px;border-bottom:1px solid var(--hair);font-size:15px;color:var(--soft)}

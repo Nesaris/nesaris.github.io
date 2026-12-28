@@ -1125,16 +1125,13 @@ $$('[data-demo]').forEach(function(box){
   };
   if(f)NS.begin(f);
 });
-/* ---------- the home page: ten tools on a table, joined by their cables ---------- */
+/* ---------- the home page: the tools on a table, joined by their cables ---------- */
 (function(){
   var st=$('.board');if(!st)return;
   var N=NS.net(st),cap=$('.cap',st.parentNode),base=cap.innerHTML,A={},L=$$('.nd',st),opening=false;
   L.forEach(function(a){A[a.getAttribute('data-id')]={a:a,x:0,y:0,vx:0,vy:0,held:false,e:[]};});
   function join(p,q,o){var e=N.edge($('.lg',A[p].a),$('.lg',A[q].a),o);e.x=o&&o.x;A[p].e.push(e);A[q].e.push(e);return e;}
-  ['mapmylan','vigie','relay','nexarc','proxlab','nesmail','muxai','synapse'].forEach(function(i){join('hub',i,{every:3.4,both:true,sag:.07+Math.random()*.08});});
-  join('vigie','mapmylan',{every:3,both:true,sag:.13});
-  /* ties that show only when one of the two is looked at */
-  [['vigie','nexarc'],['vigie','synapse']].forEach(function(p){join(p[0],p[1],{alpha:0,sag:.1,x:1});});
+  ['mapmylan','relay','nexarc','proxlab','nesmail','muxai','synapse'].forEach(function(i){join('hub',i,{every:3.4,both:true,sag:.07+Math.random()*.08});});
   function heat(id){
     Object.keys(A).forEach(function(k){A[k].e.forEach(function(e){e.hotTo=0;if(e.x)e.al=0;});});
     if(id){var c=NS.css('--ac',A[id].a);A[id].e.forEach(function(e){e.hotTo=1;e.hc=c;if(e.x)e.al=1;});}
